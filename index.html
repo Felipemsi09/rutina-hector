@@ -114,6 +114,21 @@ section{margin-top:40px;padding-top:28px;border-top:1px solid var(--rule)}
 .ruled p{color:var(--ink2)}
 .ruled b{color:var(--ink)}
 
+
+.wkban{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:16px 0 0;padding:10px 12px;border:1px solid var(--rule2);border-radius:10px;background:var(--stock)}
+.wkban p{margin:0;flex:1 1 200px;font-size:14px;color:var(--ink2)}
+.wkban .dl b{color:var(--ink)}
+.wkban.is-dl{border-color:color-mix(in srgb,var(--blue) 70%,transparent)}
+.wkrow{display:flex;align-items:center;gap:10px}
+.wkrow div{display:grid;justify-items:center;line-height:1}
+.wkrow div b{font:700 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.wkb{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule2);background:var(--stock2);font:700 22px/1 Barlow,sans-serif;display:grid;place-items:center}
+.sum{color:var(--ink2);max-width:68ch}
+.proto{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.proto li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.proto b{font:700 18px/1.2 "Barlow Condensed",sans-serif}
+.proto span{color:var(--ink2)}
+@media(max-width:520px){.proto li{grid-template-columns:1fr;gap:2px}}
 #timer{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(5,7,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule2);display:none;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px))}
 #timer.on{display:block}
 #timer .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -132,7 +147,8 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 #hola .emb .w{position:absolute;inset:0;width:100%;color:#9fb6ff;opacity:.12}
 #hola .emb .s{position:relative;width:52%;color:var(--red)}
 #hola .hi{font:700 clamp(54px,15vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:18px 0 0}
-#hola .today{font-size:17px;color:var(--ink2);margin:0}
+#hola .date{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fb6ff;margin:0}
+#hola .today{font-size:18px;color:var(--ink2);margin:0}
 #hola .today b{color:var(--ink)}
 #hola .go{margin-top:22px;min-height:56px;padding:0 40px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 #hola .web{position:absolute;top:0;right:0;width:min(60vw,320px);color:#9fb6ff;opacity:.07;pointer-events:none}
@@ -152,7 +168,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
  @keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
  #hola{transition:opacity .4s var(--ease),visibility 0s linear .4s}
  #hola .in>*{animation:rise .6s var(--ease) both}
- #hola .in>:nth-child(2){animation-delay:.08s}#hola .in>:nth-child(3){animation-delay:.14s}#hola .in>:nth-child(4){animation-delay:.2s}
+ #hola .in>:nth-child(2){animation-delay:.08s}#hola .in>:nth-child(3){animation-delay:.14s}#hola .in>:nth-child(4){animation-delay:.2s}#hola .in>:nth-child(5){animation-delay:.26s}
  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 @media(max-width:520px){.fields dd{font-size:19px}.fields>div{padding:8px 6px}.fields dt{font-size:10px;letter-spacing:.06em}}
@@ -165,6 +181,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
  <div class="in">
   <div class="emb"><svg class="w" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg><svg class="s" viewBox="0 0 100 124" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="44,46 30,30 24,8"/><polyline points="56,46 70,30 76,8"/><polyline points="42,54 22,44 10,30"/><polyline points="58,54 78,44 90,30"/><polyline points="42,70 20,76 8,96"/><polyline points="58,70 80,76 92,96"/><polyline points="44,80 30,96 26,116"/><polyline points="56,80 70,96 74,116"/></g><ellipse cx="50" cy="40" rx="8" ry="9" fill="currentColor"/><ellipse cx="50" cy="70" rx="11" ry="21" fill="currentColor"/></svg></div>
   <p class="hi" id="hola-t">Hola Héctor</p>
+  <p class="date" id="hola-date"></p>
   <p class="today" id="hola-d"></p>
   <button class="go" type="button" id="hola-go">Entrar</button>
  </div>
@@ -173,17 +190,29 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
  <svg class="deco-web" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
  <div class="wrap">
   <span class="mark"><svg class="" viewBox="0 0 100 124" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="44,46 30,30 24,8"/><polyline points="56,46 70,30 76,8"/><polyline points="42,54 22,44 10,30"/><polyline points="58,54 78,44 90,30"/><polyline points="42,70 20,76 8,96"/><polyline points="58,70 80,76 92,96"/><polyline points="44,80 30,96 26,116"/><polyline points="56,80 70,96 74,116"/></g><ellipse cx="50" cy="40" rx="8" ry="9" fill="currentColor"/><ellipse cx="50" cy="70" rx="11" ry="21" fill="currentColor"/></svg></span>
-  <div><h1>Rutina de Héctor</h1><p>Marca cada serie y el descanso arranca solo.</p></div>
+  <div><h1>Rutina de Héctor</h1><p>Push / Pull / Legs / Upper / Lower · 5 días por semana</p></div>
  </div>
 </header>
 <nav class="days pad" aria-label="Día de la semana"><div class="wrap row" id="days"></div></nav>
 <main class="pad">
  <div class="wrap">
+  <div class="wkban" id="wkban"></div>
   <div id="day"></div>
   <section>
-   <h2>Cómo usar la app</h2>
+   <h2>Protocolo de ejecución</h2>
+   <p class="sum">Natural · 2 series efectivas por ejercicio · 6–8 reps · RIR 0–2 · Prioridad: tensión mecánica</p>
+   <ul class="proto">
+    <li><b>Excéntrica</b><span>2–3 segundos de descenso controlado</span></li>
+    <li><b>Pausa</b><span>0–1 segundo en el punto de máxima tensión</span></li>
+    <li><b>Concéntrica</b><span>1–2 segundos, explosiva pero sin impulso</span></li>
+    <li><b>Descanso compuestos</b><span>2.5–3 minutos</span></li>
+    <li><b>Descanso aislamiento</b><span>1.5–2 minutos</span></li>
+    <li><b>Progresión</b><span>cuando hagas 8 reps con RIR 1 en la Serie 2, sube carga</span></li>
+    <li><b>Deload</b><span>cada 5ª semana → 1 serie por ejercicio, mismas cargas, RIR 3–4</span></li>
+   </ul>
+   <h2 style="margin-top:34px">Cómo usar la app</h2>
    <div class="ruled">
-    <div><h3>Series</h3><p>Toca <b>S1, S2…</b> al terminar cada serie. Queda sellada en rojo y empieza el descanso con su cuenta atrás. Cada lunes se desmarcan solas.</p></div>
+    <div><h3>Series</h3><p>Toca <b>S1, S2…</b> al terminar cada serie. Queda sellada en rojo y empieza el descanso con su cuenta atrás. Cada lunes se desmarcan solas y la semana sube en 1.</p></div>
     <div><h3>Peso de trabajo</h3><p>Escribe el peso que usas en cada ejercicio. Se guarda en tu celular y con él se calculan los pesos de aproximación.</p></div>
     <div><h3>Aproximación</h3><p>Antes del primer ejercicio del día: 8 reps al 50 %, 4 al 70 % y 2 al 85 %. Al pasar a un músculo nuevo, una serie de 4 al 70 %. No cuentan como series.</p></div>
     <div><h3>RIR</h3><p>Repeticiones que te quedaban al terminar la serie. RIR 2 = podías hacer dos más con buena técnica.</p></div>
@@ -191,7 +220,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
   </section>
  </div>
 </main>
-<footer class="pad"><div class="wrap">Rutina de Héctor. Los pesos y las series marcadas se guardan solo en este celular.</div></footer>
+<footer class="pad"><div class="wrap">Rutina de hipertrofia de Héctor: Push / Pull / Legs / Upper / Lower. Los pesos y las series marcadas se guardan solo en este celular.</div></footer>
 <div id="timer" role="timer" aria-live="polite">
  <div class="row">
   <div id="tclock">0:00</div>
@@ -203,12 +232,8 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 <script>
 const SPIDER='<svg class="" viewBox="0 0 100 124" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="44,46 30,30 24,8"/><polyline points="56,46 70,30 76,8"/><polyline points="42,54 22,44 10,30"/><polyline points="58,54 78,44 90,30"/><polyline points="42,70 20,76 8,96"/><polyline points="58,70 80,76 92,96"/><polyline points="44,80 30,96 26,116"/><polyline points="56,80 70,96 74,116"/></g><ellipse cx="50" cy="40" rx="8" ry="9" fill="currentColor"/><ellipse cx="50" cy="70" rx="11" ry="21" fill="currentColor"/></svg>';
 
-// ===================== RUTINA DE HÉCTOR =====================
-// Se copia aquí tal cual la envíe. Un bloque por día de entrenamiento:
-// {dia:'Lunes', nombre:'Pecho y tríceps', ejercicios:[
-//   {n:'Press banca', series:4, reps:'8-10', descanso:'2 min', rir:'', notas:''}, ...]}
-const RUTINA=[];
-// ============================================================
+// Rutina de Héctor, copiada tal cual (Push / Pull / Legs / Upper / Lower).
+const RUTINA=[{"dia": "Lunes", "titulo": "DÍA 1 — PUSH", "nombre": "Push", "musculos": "Pecho, Deltoides, Tríceps", "ejercicios": [{"n": "Press de banca con mancuernas plano", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Press de banca inclinado con mancuernas (30°)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Aperturas con mancuernas en banco plano", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Press militar con barra de pie", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Elevaciones laterales con mancuernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Elevaciones frontales alternas con mancuernas", "series": 2, "reps": "6–8", "rir": "2", "descanso": "2 min", "notas": ""}, {"n": "Extensión de tríceps en polea alta con cuerda", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Press de banca cerrado", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Extensión de tríceps con mancuerna a una mano", "series": 2, "reps": "6–8", "rir": "0–1", "descanso": "2 min", "notas": ""}]}, {"dia": "Martes", "titulo": "DÍA 2 — PULL", "nombre": "Pull", "musculos": "Dorsal, Romboides, Trapecio, Hombro Posterior, Bíceps, Antebrazos", "ejercicios": [{"n": "Dominadas lastradas o asistidas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Remo con barra T (chest supported)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Remo con mancuerna a una mano", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": ""}, {"n": "Jalón al pecho en polea (agarre amplio)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": ""}, {"n": "Face pull en polea con cuerda", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Encogimientos con mancuernas de pie", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl con barra EZ", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl alterno con mancuernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl de muñeca con barra por detrás (palmas arriba)", "series": 2, "reps": "8–10", "rir": "2", "descanso": "1.5 min", "notas": ""}]}, {"dia": "Miércoles", "titulo": "DÍA 3 — LEGS", "nombre": "Legs", "musculos": "Cuádriceps, Glúteos, Isquiotibiales, Pantorrillas", "ejercicios": [{"n": "Sentadilla trasera con barra", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Prensa de piernas (pies bajos, separación media)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Sentadilla búlgara con mancuernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": "6–8 reps por pierna"}, {"n": "Extensión de cuádriceps en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl femoral acostado en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Good morning con barra", "series": 2, "reps": "6–8", "rir": "2", "descanso": "3 min", "notas": ""}, {"n": "Peso muerto rumano con mancuernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Hip thrust con barra", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": ""}, {"n": "Elevación de pantorrillas de pie en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Elevación de pantorrillas sentado en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}]}, {"dia": "Jueves", "titulo": "DÍA 4 — UPPER", "nombre": "Upper", "musculos": "Pecho, Espalda, Deltoides, Trapecio, Hombro Posterior, Bíceps, Tríceps, Antebrazos", "ejercicios": [{"n": "Press de banca con barra plano", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Aperturas en polea baja a alta (cruzadas)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Remo en máquina (agarre neutro)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": ""}, {"n": "Pullover con mancuerna o polea", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": ""}, {"n": "Remo alto con barra o mancuernas (upright row)", "series": 2, "reps": "6–8", "rir": "2", "descanso": "2 min", "notas": ""}, {"n": "Pájaro invertido (Reverse fly) con mancuernas en banco inclinado", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Elevaciones laterales en máquina o polea", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl predicador con mancuernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl en banco inclinado (30–45°)", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Extensión de tríceps en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Extensión de muñeca con mancuerna sentado (palmas abajo)", "series": 2, "reps": "8–10", "rir": "2", "descanso": "1.5 min", "notas": ""}]}, {"dia": "Viernes", "titulo": "DÍA 5 — LOWER", "nombre": "Lower", "musculos": "Cuádriceps, Isquiotibiales, Glúteos, Pantorrillas", "ejercicios": [{"n": "Sentadilla frontal con barra", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Hack squat o sentadilla en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Extensión de cuádriceps en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Curl femoral sentado en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Peso muerto a una pierna con mancuerna", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2.5 min", "notas": "6–8 reps por pierna"}, {"n": "Peso muerto sumo con barra", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "3 min", "notas": ""}, {"n": "Patada de glúteo en máquina", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}, {"n": "Elevación de pantorrillas en prensa de piernas", "series": 2, "reps": "6–8", "rir": "1–2", "descanso": "2 min", "notas": ""}]}];
 
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -221,10 +246,18 @@ function weekId(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(
 function exId(di,j){return `${di}-${j}`}
 function secs(t){t=String(t||'');let m=t.match(/(\d+):(\d{2})/);if(m)return +m[1]*60+ +m[2];m=t.match(/(\d+(?:[.,]\d+)?)/);if(!m)return 90;const v=parseFloat(m[1].replace(',','.'));return /min|'/.test(t)?Math.round(v*60):Math.round(v)}
 
-let S={day:null,kg:{},done:{},wk:weekId()};
+let S={day:null,kg:{},done:{},wk:weekId(),start:null,adj:0};
 try{const d=JSON.parse(localStorage.getItem('rutina-hector-v1')||'null');if(d)S=Object.assign(S,d)}catch(e){}
 if(S.wk!==weekId()){S.done={};S.wk=weekId()} // cada semana las series empiezan sin marcar
-function save(){try{localStorage.setItem('rutina-hector-v1',JSON.stringify({kg:S.kg,done:S.done,wk:S.wk}))}catch(e){}}
+if(!S.start)S.start=weekId();
+function save(){try{localStorage.setItem('rutina-hector-v1',JSON.stringify({kg:S.kg,done:S.done,wk:S.wk,start:S.start,adj:S.adj}))}catch(e){}}
+save();
+function semana(){return Math.max(1,Math.round((new Date(weekId())-new Date(S.start))/6048e5)+1+(S.adj||0))}
+const deload=()=>semana()%5==0;
+function renderWeek(){const n=semana(),dl=deload();
+ $('wkban').innerHTML=`<div class="wkrow"><button class="wkb" type="button" id="wkm" aria-label="Semana anterior">−</button><div><span class="lbl">Semana</span><b>${n}</b></div><button class="wkb" type="button" id="wkp" aria-label="Semana siguiente">+</button></div>`+
+ (dl?`<p class="dl"><b>Deload</b> (cada 5ª semana): 1 serie por ejercicio, mismas cargas, RIR 3–4.</p>`:`<p>Próximo deload en la semana ${Math.ceil(n/5)*5}. Si la semana no cuadra, ajústala con − y +.</p>`);
+ $('wkban').classList.toggle('is-dl',dl)}
 
 function renderDays(){
  $('days').innerHTML=DAYS.map(d=>`<button class="dy${d.r?'':' off'}${d.i==todayIdx?' hoy':''}" type="button" data-i="${d.i}" aria-pressed="${d.i==S.day}"><span>${d.wd}</span><b>${d.r?esc(d.r.nombre||'Entreno'):'Libre'}</b></button>`).join('');
@@ -236,14 +269,14 @@ function wuHTML(first,kg){
  return `<div class="wu">${h}${p.map(([r,x])=>`<span class="wu-s">${r} × ${v(x)}</span>`).join('')}<span class="wu-n">${first?'Primer ejercicio del día: sube el peso en estos pasos.':'Solo si este músculo aún no ha trabajado hoy.'} No cuentan como series, lejos del fallo.</span></div>`;
 }
 function exCard(e,di,j,now){
- const id=exId(di,j),n=+e.series||0,kg=S.kg[id];
+ const dl=deload(),id=exId(di,j),n=dl?1:(+e.series||0),kg=S.kg[id];
  let sets='';for(let i=0;i<n;i++){const on=!!S.done[`${id}-${i}`];sets+=`<button class="set" type="button" data-id="${id}" data-s="${i}" aria-pressed="${on}">S${i+1}</button>`}
  const all=n>0&&[...Array(n).keys()].every(i=>S.done[`${id}-${i}`]);
- const f=[[e.series&&e.reps?'Series × reps':e.series?'Series':'Reps',e.series&&e.reps?`${e.series} × ${e.reps}`:(e.series||e.reps)],['RIR',e.rir],['Descanso',e.descanso]].filter(x=>x[1]);
+ const f=[['Series × reps',`${n} × ${e.reps}`],['RIR',dl?'3–4':e.rir],['Descanso',e.descanso]];
  return `<article class="ex${all?' done':now?' now':''}">
  <div class="eh"><span class="k">${j+1}</span><div><h3>${esc(e.n)}</h3>${e.notas?`<p class="nota">${esc(e.notas)}</p>`:''}</div></div>
  ${f.length?`<dl class="fields">${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
- <div class="load"><label for="kg-${id}">Peso de trabajo (kg)</label><input id="kg-${id}" class="kg" data-id="${id}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="—" value="${kg>0?fmt(kg):''}"><span class="hint">Se guarda en tu celular para la próxima vez.</span></div>
+ <div class="load"><label for="kg-${id}">Peso de trabajo (kg)</label><input id="kg-${id}" class="kg" data-id="${id}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="—" value="${kg>0?fmt(kg):''}"><span class="hint">${dl?'Deload: mismas cargas.':'Progresión: cuando hagas 8 reps con RIR 1 en la Serie 2, sube carga.'}</span></div>
  ${wuHTML(j==0,kg)}
  ${n?`<div class="stub"><span class="stub-h"><span>Series</span><span>Ej. ${j+1}</span></span><div class="sets">${sets}</div></div>`:''}
 </article>`;
@@ -255,14 +288,14 @@ function renderDay(){
  }else if(!d.r){
   h=`<div class="rest"><h3>${d.w}: libre</h3><p>Hoy no hay entrenamiento. Camina y recupera.</p></div>`;
  }else{
-  const L=d.r.ejercicios||[],tot=L.reduce((a,e)=>a+(+e.series||0),0);
-  const nx=L.findIndex((e,j)=>{const n=+e.series||0;return n&&![...Array(n).keys()].every(i=>S.done[`${exId(S.day,j)}-${i}`])});
-  h=`<div class="sess"><h2>${d.w} · ${esc(d.r.nombre||'Entreno')}</h2><small>${tot?tot+' series':''}</small></div>`+L.map((e,j)=>exCard(e,S.day,j,j==nx)).join('')+
+  const L=d.r.ejercicios||[],tot=L.reduce((a,e)=>a+(deload()?1:(+e.series||0)),0);
+  const nx=L.findIndex((e,j)=>{const n=deload()?1:(+e.series||0);return n&&![...Array(n).keys()].every(i=>S.done[`${exId(S.day,j)}-${i}`])});
+  h=`<div class="sess"><h2>${esc(d.r.titulo.replace(/^DÍA/,'Día').replace(/— (\w)(\w+)$/,(m,a,b)=>'— '+a+b.toLowerCase()))}</h2><small>${esc(d.r.musculos)} · ${tot} series</small></div>`+L.map((e,j)=>exCard(e,S.day,j,j==nx)).join('')+
     `<div class="dayend"><button class="ghost" id="reset" type="button">Desmarcar series de hoy</button></div>`;
  }
  $('day').innerHTML=h;
 }
-function render(){renderDays();renderDay()}
+function render(){renderWeek();renderDays();renderDay()}
 
 let tEnd=0,tInt=null,actx=null;
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);o.start();o.stop(actx.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
@@ -279,6 +312,8 @@ document.addEventListener('click',e=>{
   if(S.done[key])startTimer(secs(ex.descanso),ex.n);
   renderDay();if(S.done[key]){const b=document.querySelector(`.set[data-id="${id}"][data-s="${st.dataset.s}"]`);if(b)b.classList.add('just')}
   return}
+ if(e.target.closest('#wkm')){S.adj=(S.adj||0)-1;if(semana()<1)S.adj++;save();render();return}
+ if(e.target.closest('#wkp')){S.adj=(S.adj||0)+1;save();render();return}
  if(e.target.closest('#reset')){for(const k of Object.keys(S.done))if(k.startsWith(S.day+'-'))delete S.done[k];save();renderDay()}
 });
 $('day').addEventListener('input',e=>{
@@ -291,8 +326,9 @@ $('day').addEventListener('input',e=>{
 $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;if(!tInt){tInt=setInterval(tick,250);$('timer').classList.remove('end')}tick()});
 $('tskip').addEventListener('click',()=>{clearInterval(tInt);tInt=null;$('timer').classList.remove('on','end')});
 
-function holaHoy(){const d=DAYS[todayIdx];
- $('hola-d').innerHTML=!RUTINA.length?'Tu app de entrenamiento está lista.':d.r?`Hoy toca <b>${esc(d.r.nombre||'entreno')}</b>.`:`Hoy, ${d.w.toLowerCase()}, toca <b>descanso</b>.`}
+function holaHoy(){const d=DAYS[todayIdx],f=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+ $('hola-date').textContent='Hoy es '+f;
+ $('hola-d').innerHTML=d.r?`Toca <b>${esc(d.r.nombre)}</b> · semana ${semana()}${deload()?' (deload)':''}.`:'Toca <b>descanso</b>. Recupera para la próxima.'}
 function holaFuera(){const h=$('hola');if(!h||h.classList.contains('out'))return;h.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>h.remove(),450)}
 $('hola-go').addEventListener('click',holaFuera);
 
